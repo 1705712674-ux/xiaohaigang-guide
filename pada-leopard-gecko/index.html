@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豹纹守宫 · 原生环境与造景指南 | 爬搭啪嗒 PADA</title>
+<meta name="description" content="豹纹守宫的原生环境、造景材料、30 缸与 40 缸造景方案，以及开箱后的搭建教程。爬搭啪嗒 · 你的爬宠造景搭子。">
+<meta name="theme-color" content="#060605">
+<style>
+  :root {
+    --ink: #060605;
+    --ink-2: #0d0d0b;
+    --ink-3: #141411;
+    --line: #2a2823;
+    --amber: #F7C21B;
+    --amber-deep: #D99A12;
+    --cream: #F3EBD9;
+    --dim: #ABA494;
+    --sand: #6F5530;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; }
+
+  /* ── 语言切换 ── */
+  .zh, .en { display: none; }
+  body.lang-zh .zh { display: inline; }
+  body.lang-en .en { display: inline; }
+  body.lang-zh .zh.block, body.lang-en .en.block { display: block; }
+  body.lang-zh .zh.row, body.lang-en .en.row { display: flex; }
+
+  /* ── 导航 ── */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(6,6,5,.78);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(247,194,27,.14);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 20px;
+    height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+  .brand-mark { width: 26px; height: 26px; flex-shrink: 0; }
+  .brand-name { font-weight: 800; letter-spacing: 2px; font-size: 15px; color: var(--cream); }
+  .brand-name small { display: none; color: var(--amber); font-weight: 700; letter-spacing: 3px; margin-left: 6px; font-size: 11px; }
+  body.lang-zh .brand-name small { display: inline; }
+  .nav-links { display: flex; align-items: center; gap: 18px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 13px; color: var(--dim); letter-spacing: 1px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .lang-sw { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang-sw button {
+    padding: 4px 10px; font-size: 12px; letter-spacing: 1px; color: var(--dim);
+    transition: background .2s, color .2s;
+  }
+  .lang-sw button.on { background: var(--amber); color: #060605; font-weight: 700; }
+  @media (max-width: 640px) {
+    .nav-inner { padding: 0 14px; }
+    .nav-links li:not(:last-child) { display: none; }
+  }
+  @media (max-width: 560px) {
+    .hero-ghost { display: none; }
+    .chips { display: grid; grid-template-columns: 1fr 1fr; }
+    .chips a { text-align: center; }
+  }
+  @media (max-width: 400px) { .brand-name small { display: none; } }
+
+  /* ── 通用 ── */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .wrap-n { max-width: 760px; }
+  section { scroll-margin-top: 64px; }
+  .sec { padding: 72px 0 8px; }
+  .kicker {
+    font-size: 12px; letter-spacing: 4px; color: var(--amber); font-weight: 700;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .kicker::after { content: ''; height: 1px; width: 48px; background: var(--amber); opacity: .5; }
+  .sec h2 { font-size: clamp(26px, 4.4vw, 40px); line-height: 1.25; font-weight: 800; letter-spacing: 1px; margin-top: 10px; }
+  .sec-intro { color: var(--dim); margin-top: 14px; font-size: 16px; max-width: 620px; }
+  .num-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+    background: var(--amber); color: #060605; font-weight: 800; font-size: 13px;
+  }
+
+  /* ── 首次加载与滚动入场动画 ── */
+  .js [data-reveal] {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .9s var(--ease), transform .9s var(--ease);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  .js [data-reveal="scale"] { transform: scale(.95) translateY(22px); }
+  .js [data-reveal="left"]  { transform: translateX(-34px); }
+  .js [data-reveal="right"] { transform: translateX(34px); }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.86) translateY(20px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise 1s var(--ease) both; animation-delay: calc(var(--d, 0) * 140ms + 120ms); }
+  .pop  { animation: pop 1.3s var(--ease) both; animation-delay: .35s; }
+
+  /* ── 首屏 ── */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::before {
+    content: ''; position: absolute; left: 50%; top: -10%; width: 900px; height: 700px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(247,194,27,.20) 0%, rgba(217,154,18,.07) 38%, transparent 68%);
+    pointer-events: none;
+  }
+  .hero-ghost {
+    position: absolute; right: -2%; top: 2%; font-size: clamp(90px, 17vw, 250px); font-weight: 900;
+    letter-spacing: 2px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(247,194,27,.13);
+    user-select: none; pointer-events: none; white-space: nowrap;
+  }
+  .hero-inner {
+    position: relative; max-width: 1080px; margin: 0 auto; padding: 64px 20px 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 12px;
+  }
+  .eyebrow { font-size: 12px; letter-spacing: 5px; color: var(--amber); font-weight: 700; }
+  .hero h1 { font-size: clamp(46px, 9.5vw, 112px); line-height: 1.06; font-weight: 900; letter-spacing: 4px; margin-top: 14px; }
+  .hero h1 .en { letter-spacing: 0; }
+  .latin { font-style: italic; color: var(--dim); font-size: 15px; letter-spacing: 1px; margin-top: 10px; }
+  .lead { color: var(--dim); font-size: 16px; margin-top: 18px; max-width: 440px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chips a {
+    font-size: 12px; letter-spacing: 1px; color: var(--cream); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px;
+    transition: border-color .2s, color .2s;
+  }
+  .chips a:hover { border-color: var(--amber); color: var(--amber); }
+  @media (max-width: 430px) {
+    .chips { display: grid; grid-template-columns: 1fr 1fr; }
+    .chips a { text-align: center; }
+  }
+  .hero-gecko { position: relative; }
+  .heat {
+    position: absolute; left: 50%; bottom: 6%; width: 86%; height: 46%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(247,194,27,.34) 0%, rgba(217,154,18,.10) 45%, transparent 72%);
+    filter: blur(6px); animation: heatPulse 5s ease-in-out infinite;
+  }
+  @keyframes heatPulse { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+  #geckoImg { position: relative; width: 112%; max-width: none; margin-left: -6%; animation: float 7s ease-in-out 1.7s infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .scroll-cue {
+    display: flex; justify-content: center; padding: 26px 0 30px; color: var(--dim); font-size: 12px; letter-spacing: 3px;
+  }
+  .scroll-cue i {
+    display: block; width: 1px; height: 34px; margin-left: 12px; margin-top: -4px;
+    background: linear-gradient(var(--amber), transparent); animation: drip 2s ease-in-out infinite;
+  }
+  @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  @media (max-width: 820px) {
+    .hero-inner { grid-template-columns: 1fr; padding-top: 44px; }
+    .hero-ghost { top: auto; bottom: 26%; font-size: 30vw; }
+    #geckoImg { width: 104%; margin-left: -2%; }
+    .lead { max-width: none; }
+  }
+
+  /* ── 档案数据 ── */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .fact { padding: 22px 20px; border-right: 1px solid var(--line); background: var(--ink-2); }
+  .fact:last-child { border-right: 0; }
+  .fact dt { font-size: 12px; letter-spacing: 2px; color: var(--dim); }
+  .fact dd strong { display: block; font-size: 20px; color: var(--amber); font-weight: 800; margin-top: 6px; letter-spacing: .5px; }
+  .fact dd em { font-style: normal; font-size: 14px; color: var(--dim); display: block; margin-top: 2px; }
+  @media (max-width: 760px) {
+    .facts { grid-template-columns: 1fr 1fr; }
+    .fact:nth-child(2) { border-right: 0; }
+    .fact:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  }
+
+  /* ── 原生环境 ── */
+  .habitat { position: relative; margin-top: 36px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: #0a0a09; }
+  .habitat img { width: 100%; height: 118%; object-fit: cover; will-change: transform; }
+  .habitat figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 22px 18px; font-size: 14px; color: var(--cream);
+    background: linear-gradient(transparent, rgba(6,6,5,.92));
+  }
+  .map-lines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .map-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; padding: 24px 20px; }
+  .map-card .role { font-size: 12px; letter-spacing: 3px; color: var(--amber); font-weight: 700; }
+  .map-card h3 { font-size: 19px; font-weight: 800; margin: 8px 0 14px; }
+  .map-row { display: flex; gap: 10px; font-size: 14px; color: var(--dim); }
+  .map-row + .map-row { margin-top: 12px; }
+  .map-row b { flex-shrink: 0; font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--cream); height: 22px; line-height: 22px; padding: 0 8px; border-radius: 6px; background: var(--ink-3); border: 1px solid var(--line); }
+  .map-row.to b { color: #060605; background: var(--amber); border-color: var(--amber); }
+  .map-row p { flex: 1; }
+  @media (max-width: 860px) { .map-lines { grid-template-columns: 1fr; } }
+
+  /* ── 材料 ── */
+  .mat-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; margin-top: 36px; align-items: start; }
+  .mat-fig { position: relative; border-radius: 20px; background: radial-gradient(ellipse at 50% 50%, #15140f 0%, var(--ink) 72%); border: 1px solid var(--line); padding: 4%; }
+  .mat-fig img { width: 100%; }
+  .pin {
+    position: absolute; left: var(--x); top: var(--y); width: 30px; height: 30px; margin: -15px 0 0 -15px;
+    border-radius: 50%; background: var(--amber); color: #060605; font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(6,6,5,.75);
+  }
+  .mat-list { list-style: none; display: grid; gap: 12px; }
+  .mat-list li {
+    display: grid; grid-template-columns: 30px 1fr; gap: 14px; padding: 16px 16px 16px 14px;
+    background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px;
+    transition: transform .25s var(--ease), border-color .25s;
+  }
+  .mat-list li:hover { transform: translateX(4px); border-color: rgba(247,194,27,.45); }
+  .mat-list h3 { font-size: 17px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  .mat-list h3 small { font-size: 12px; font-weight: 400; color: var(--dim); letter-spacing: 1px; }
+  .mat-list p { font-size: 14px; color: var(--dim); margin-top: 4px; }
+  .mat-list p b { color: var(--cream); font-weight: 600; }
+  @media (max-width: 860px) {
+    .mat-grid { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  /* ── 温湿度 ── */
+  .thermo { margin-top: 56px; }
+  .thermo-bar { position: relative; }
+  .thermo-pad { padding: 80px 0 88px; }
+  .thermo-track-wrap { position: relative; }
+  .thermo-track {
+    height: 14px; border-radius: 999px; border: 1px solid var(--line);
+    background: linear-gradient(90deg, #FFE27A 0%, var(--amber) 16%, #D99A12 34%, #8A7A4A 58%, #4A4F52 80%, #2C3238 100%);
+  }
+  .mark { position: absolute; left: var(--x); bottom: 100%; padding-bottom: 14px; transform: translateX(-50%); }
+  .mark::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 1px; height: 12px; background: var(--amber); }
+  .mark.down { bottom: auto; top: 100%; padding-bottom: 0; padding-top: 14px; }
+  .mark.down::after { bottom: auto; top: 0; }
+  .mark .v { font-size: clamp(17px, 2.6vw, 24px); font-weight: 800; color: var(--amber); white-space: nowrap; letter-spacing: .5px; }
+  .mark .n { font-size: 12px; color: var(--dim); white-space: nowrap; letter-spacing: 1px; }
+  .mark.start { transform: none; } .mark.start::after { left: 0; }
+  .mark.end { transform: translateX(-100%); } .mark.end::after { left: auto; right: 0; }
+  .hum { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .hum span { font-size: 14px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; color: var(--dim); background: var(--ink-2); }
+  .hum span b { color: var(--cream); font-weight: 700; margin-left: 6px; }
+  .src { font-size: 12px; color: #7d786c; margin-top: 16px; }
+  .src a { color: var(--dim); text-decoration-color: rgba(247,194,27,.5); }
+
+  /* ── 缸体方案 ── */
+  .tank-tabs { display: flex; gap: 8px; margin-top: 30px; border-bottom: 1px solid var(--line); }
+  .tank-tab {
+    padding: 12px 18px; font-size: 15px; font-weight: 700; letter-spacing: 1px; color: var(--dim);
+    border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .2s, border-color .2s;
+  }
+  .tank-tab small { display: block; font-size: 11px; font-weight: 400; letter-spacing: 2px; margin-top: 2px; }
+  .tank-tab.on { color: var(--amber); border-bottom-color: var(--amber); }
+  .tank-panel[hidden] { display: none; }
+  .tank-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 28px; }
+  .tank-stage {
+    position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line);
+    background: radial-gradient(ellipse at 50% 60%, #16120a 0%, var(--ink) 70%);
+    perspective: 1000px;
+  }
+  .tank-stage img {
+    width: 100%; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.06);
+    transition: transform .35s var(--ease);
+    -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 52%, transparent 100%);
+    mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 52%, transparent 100%);
+  }
+  .tank-stage .hint { position: absolute; left: 14px; bottom: 12px; font-size: 11px; letter-spacing: 1px; color: var(--dim); background: rgba(6,6,5,.7); padding: 3px 10px; border-radius: 999px; }
+  .spec { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .spec div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 16px; font-size: 14px; background: var(--ink-2); }
+  .spec div + div { border-top: 1px solid var(--line); }
+  .spec dt { color: var(--dim); flex-shrink: 0; }
+  .spec dd { text-align: right; font-weight: 700; }
+  .spec dd small { display: block; font-weight: 400; color: var(--dim); font-size: 12px; }
+  .upgrade { margin-top: 14px; font-size: 14px; color: var(--dim); padding: 14px 16px; border-left: 2px solid var(--amber); background: var(--ink-2); border-radius: 0 12px 12px 0; }
+  .upgrade b { color: var(--cream); }
+  .views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+  .views figure { background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .views figcaption { font-size: 12px; letter-spacing: 2px; color: var(--dim); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .views figcaption b { color: var(--amber); font-weight: 700; }
+  .views svg { width: 100%; height: auto; font-family: inherit; }
+  @media (max-width: 860px) {
+    .tank-top { grid-template-columns: 1fr; }
+    .views { grid-template-columns: 1fr; }
+  }
+
+  /* ── 教程 ── */
+  .steps { list-style: none; margin-top: 30px; }
+  .steps li { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding-bottom: 34px; }
+  .steps li::before { content: ''; position: absolute; left: 25px; top: 46px; bottom: 4px; width: 1px; background: linear-gradient(rgba(247,194,27,.5), var(--line)); }
+  .steps li:last-child::before { display: none; }
+  .steps .n {
+    width: 52px; height: 52px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--ink-2); border: 1px solid var(--amber); color: var(--amber); font-weight: 800; font-size: 18px; line-height: 1;
+  }
+  .steps .n small { font-size: 9px; letter-spacing: 2px; font-weight: 400; margin-top: 3px; }
+  .steps h3 { font-size: 19px; font-weight: 800; padding-top: 10px; }
+  .steps h3 span { font-size: 12px; font-weight: 400; color: var(--dim); letter-spacing: 1px; margin-left: 10px; }
+  .steps p { font-size: 15px; color: var(--dim); margin-top: 6px; max-width: 640px; }
+  .steps .key {
+    margin-top: 10px; display: inline-block; font-size: 13px; color: var(--cream);
+    border: 1px solid rgba(247,194,27,.35); border-radius: 10px; padding: 8px 12px; max-width: 640px;
+  }
+  .steps .key b { color: var(--amber); font-weight: 700; margin-right: 6px; }
+
+  /* ── 误区 ── */
+  .myths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
+  .myth { background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; }
+  .myth h3 { font-size: 17px; font-weight: 800; display: flex; gap: 10px; align-items: baseline; }
+  .myth h3 span { color: #E5604A; font-size: 13px; letter-spacing: 2px; flex-shrink: 0; }
+  .myth p { font-size: 14px; color: var(--dim); margin-top: 8px; }
+  .myth p b { color: var(--cream); font-weight: 600; }
+  @media (max-width: 700px) { .myths { grid-template-columns: 1fr; } }
+
+  /* ── 页脚 ── */
+  .foot { margin-top: 72px; border-top: 1px solid var(--line); padding: 40px 0 48px; }
+  .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .foot .slogan { color: var(--dim); font-size: 14px; letter-spacing: 1px; }
+  .foot .slogan b { color: var(--amber); font-weight: 700; }
+  .foot small { display: block; margin-top: 18px; font-size: 12px; color: #7d786c; line-height: 1.8; }
+
+  /* ── 减少动态效果 ── */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js [data-reveal] { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="lang-zh">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="爬搭啪嗒">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#F7C21B"/>
+        <circle cx="11" cy="11" r="3" fill="#060605"/>
+        <circle cx="21" cy="10" r="3" fill="#060605"/>
+        <path d="M16 15c-4 0-7 2.6-7 6.2 0 1.6.9 2.8 2.4 2.8 1.3 0 2.4-.6 4.6-.6s3.3.6 4.6.6c1.5 0 2.4-1.2 2.4-2.8C23 17.6 20 15 16 15z" fill="#060605"/>
+      </svg>
+      <span class="brand-name"><span class="zh">爬搭啪嗒</span><span class="en">PADA</span><small>PADA</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#habitat"><span class="zh">原生环境</span><span class="en">Habitat</span></a></li>
+      <li><a href="#materials"><span class="zh">造景材料</span><span class="en">Materials</span></a></li>
+      <li><a href="#climate"><span class="zh">温湿度</span><span class="en">Climate</span></a></li>
+      <li><a href="#tanks"><span class="zh">30 / 40 缸</span><span class="en">30 / 40 cm</span></a></li>
+      <li><a href="#build"><span class="zh">搭建教程</span><span class="en">Build guide</span></a></li>
+      <li>
+        <div class="lang-sw" role="group" aria-label="Language">
+          <button type="button" data-lang="zh" class="on">中文</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== 首屏 ===== -->
+<header class="hero" id="top">
+  <div class="hero-ghost" aria-hidden="true">LEOPARD</div>
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow rise" style="--d:0"><span class="zh">物种造景档案 · 01</span><span class="en">SPECIES SCAPING FILE · 01</span></p>
+      <h1 class="rise" style="--d:1"><span class="zh">豹纹守宫</span><span class="en">Leopard<br>Gecko</span></h1>
+      <p class="latin rise" style="--d:2">Eublepharis macularius</p>
+      <p class="lead rise" style="--d:3">
+        <span class="zh block">它来自阿富汗与巴基斯坦的干旱岩石草原。先读懂原生环境里的岩石、沙土和昼夜温差，再动手造景，每一块石头才有它的道理。</span>
+        <span class="en block">Native to the dry, rocky grasslands of Afghanistan and Pakistan. Understand the rocks, the soil and the day-night temperature swing it comes from, and every piece of the scape has a reason to be there.</span>
+      </p>
+      <div class="chips rise" style="--d:4">
+        <a href="#habitat"><span class="zh">原生环境</span><span class="en">Habitat</span></a>
+        <a href="#materials"><span class="zh">造景材料</span><span class="en">Materials</span></a>
+        <a href="#tanks"><span class="zh">30 · 40 缸方案</span><span class="en">30 · 40 cm setups</span></a>
+        <a href="#build"><span class="zh">搭建教程</span><span class="en">Build guide</span></a>
+      </div>
+    </div>
+    <div class="hero-gecko pop">
+      <div class="heat" aria-hidden="true"></div>
+      <img id="geckoImg" src="img/gecko.webp" alt="豹纹守宫，通体柠檬黄并布满黑色豹纹斑点">
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span class="zh">向下滑动</span><span class="en">Scroll</span><i></i></div>
+</header>
+
+<main>
+<!-- ===== 档案 ===== -->
+<section class="sec">
+  <div class="wrap">
+    <dl class="facts" data-reveal>
+      <div class="fact">
+        <dt><span class="zh">学名</span><span class="en">Scientific name</span></dt>
+        <dd><strong>Eublepharis macularius</strong><em><span class="zh">属名意为“真正的眼睑”，它是少数能眨眼的守宫</span><span class="en">"True eyelid" — one of the few geckos that can blink</span></em></dd>
+      </div>
+      <div class="fact">
+        <dt><span class="zh">原产地</span><span class="en">Native range</span></dt>
+        <dd><strong><span class="zh">南亚干旱岩原</span><span class="en">South Asian dry rocklands</span></strong><em><span class="zh">阿富汗、巴基斯坦、印度西北部、伊朗东部</span><span class="en">Afghanistan, Pakistan, NW India, E Iran</span></em></dd>
+      </div>
+      <div class="fact">
+        <dt><span class="zh">成体体长</span><span class="en">Adult length</span></dt>
+        <dd><strong>18–25 cm</strong><em><span class="zh">含尾，尾巴是它的能量储备</span><span class="en">Snout to tail; the tail stores energy</span></em></dd>
+      </div>
+      <div class="fact">
+        <dt><span class="zh">寿命</span><span class="en">Lifespan</span></dt>
+        <dd><strong>10–20 <span class="zh">年</span><span class="en">years</span></strong><em><span class="zh">晨昏活动，终生在地面上生活</span><span class="en">Crepuscular and ground-dwelling</span></em></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===== 01 原生环境 ===== -->
+<section class="sec" id="habitat">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="zh">01 · 原生环境</span><span class="en">01 · HABITAT</span></p>
+      <h2><span class="zh">它从哪里来</span><span class="en">Where it comes from</span></h2>
+      <p class="sec-intro">
+        <span class="zh block">豹纹守宫生活在干旱与半干旱的岩石草原、砾石坡和旱生灌木地带。白天炎热、夜晚明显转凉，全年大部分时间干燥。它白天躲藏，黄昏后才出来活动。</span>
+        <span class="en block">Leopard geckos live in arid to semi-arid rocky grasslands, gravel slopes and dry scrubland. Days are hot, nights are markedly cooler, and most of the year is dry. They hide by day and emerge at dusk.</span>
+      </p>
+    </div>
+
+    <figure class="habitat" data-reveal="scale">
+      <img src="img/habitat.webp" alt="干旱的层状岩壁与碎石坡，一只豹纹守宫从岩缝中探出">
+      <figcaption>
+        <span class="zh block">黄昏，岩壁把白天吸收的热量慢慢放出来。豹纹守宫在此时离开岩缝，在碎石与干草之间活动。</span>
+        <span class="en block">At dusk the rocks give back the heat of the day. This is when leopard geckos leave their crevices and move through gravel and dry grass.</span>
+      </figcaption>
+    </figure>
+
+    <div class="map-lines">
+      <article class="map-card" data-reveal style="--d:0">
+        <p class="role"><span class="zh">原生环境</span><span class="en">IN THE WILD</span></p>
+        <h3><span class="zh">白天躲进岩缝</span><span class="en">Hiding in crevices by day</span></h3>
+        <div class="map-row"><b><span class="zh">原生</span><span class="en">Wild</span></b><p><span class="zh">它是地栖动物，白天藏身于岩缝、石块之下，以及其他动物废弃的洞穴里。</span><span class="en">A ground-dweller: by day it stays in rock crevices, under stones and in burrows left by other animals.</span></p></div>
+        <div class="map-row to"><b><span class="zh">缸内</span><span class="en">Tank</span></b><p><span class="zh">至少提供两个贴地的躲避，让它的整个身体都能藏进去。</span><span class="en">Provide at least two floor-level hides that fit its whole body.</span></p></div>
+      </article>
+
+      <article class="map-card" data-reveal style="--d:1">
+        <p class="role"><span class="zh">原生环境</span><span class="en">IN THE WILD</span></p>
+        <h3><span class="zh">石头先暖，夜晚变凉</span><span class="en">Warm rock, cool night</span></h3>
+        <div class="map-row"><b><span class="zh">原生</span><span class="en">Wild</span></b><p><span class="zh">它靠腹部贴住被晒暖的岩石升温；太阳落山后，地表温度明显下降。</span><span class="en">It warms up through its belly on sun-heated rock. After sunset the ground cools sharply.</span></p></div>
+        <div class="map-row to"><b><span class="zh">缸内</span><span class="en">Tank</span></b><p><span class="zh">只加热缸的一端，另一端保持凉爽，让它自己选择。任何热源都必须接温控器。</span><span class="en">Heat only one end and keep the other cool so the gecko can choose. Every heat source must run on a thermostat.</span></p></div>
+      </article>
+
+      <article class="map-card" data-reveal style="--d:2">
+        <p class="role"><span class="zh">原生环境</span><span class="en">IN THE WILD</span></p>
+        <h3><span class="zh">整体干燥，局部微湿</span><span class="en">Dry overall, damp inside</span></h3>
+        <div class="map-row"><b><span class="zh">原生</span><span class="en">Wild</span></b><p><span class="zh">栖息地整体干燥，但洞穴与岩缝深处比地表更湿润、更稳定。</span><span class="en">The habitat is dry, yet burrows and deep crevices stay more humid and stable than the surface.</span></p></div>
+        <div class="map-row to"><b><span class="zh">缸内</span><span class="en">Tank</span></b><p><span class="zh">环境保持干燥，另外放置一个内部微湿的湿躲，帮助它顺利蜕皮。</span><span class="en">Keep the tank dry and add one humid hide to help it shed cleanly.</span></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 材料 ===== -->
+<section class="sec" id="materials">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="zh">02 · 造景材料</span><span class="en">02 · MATERIALS</span></p>
+      <h2><span class="zh">套装里的每一件，都对应原生环境里的一样东西</span><span class="en">Every piece in the kit stands for something in the wild</span></h2>
+    </div>
+
+    <div class="mat-grid">
+      <figure class="mat-fig" data-reveal="left">
+        <img src="img/materials.webp" alt="造景材料：板岩、软木树皮、干草、沙土混合底材、椰壳躲避、岩石水盆">
+        <span class="pin" style="--x:25%;--y:17%">1</span>
+        <span class="pin" style="--x:76%;--y:18%">2</span>
+        <span class="pin" style="--x:25%;--y:49%">3</span>
+        <span class="pin" style="--x:75%;--y:52%">4</span>
+        <span class="pin" style="--x:22%;--y:83%">5</span>
+        <span class="pin" style="--x:74%;--y:83%">6</span>
+      </figure>
+
+      <ol class="mat-list" data-reveal="right">
+        <li><span class="num-chip">1</span>
+          <div><h3><span class="zh">层状板岩</span><span class="en">Layered slate</span><small><span class="zh">热躲</span><span class="en">Warm hide</span></small></h3>
+          <p><span class="zh"><b>对应：</b>裸露的层状岩石与岩缝。板岩导热好，能储存热量，堆叠后就是它的热躲。</span><span class="en"><b>Stands for:</b> exposed layered rock and crevices. Slate conducts and holds heat, so a stack becomes the warm hide.</span></p>
+          <p><span class="zh"><b>要点：</b>大块在下，用手推不晃动；入口贴地。</span><span class="en"><b>Tip:</b> big pieces at the bottom; it must not wobble when pushed; keep the entrance on the floor.</span></p></div>
+        </li>
+        <li><span class="num-chip">2</span>
+          <div><h3><span class="zh">软木树皮</span><span class="en">Cork bark</span><small><span class="zh">冷躲</span><span class="en">Cool hide</span></small></h3>
+          <p><span class="zh"><b>对应：</b>倒木与树根下方的空隙。放在未加热的一端作为冷躲，粗糙表面也便于蜕皮时摩擦。</span><span class="en"><b>Stands for:</b> hollows under fallen wood and roots. Place it on the unheated end as the cool hide; the rough surface also helps during shedding.</span></p>
+          <p><span class="zh"><b>要点：</b>开口背对热区摆放。</span><span class="en"><b>Tip:</b> face the opening away from the warm side.</span></p></div>
+        </li>
+        <li><span class="num-chip">3</span>
+          <div><h3><span class="zh">干枯观赏草</span><span class="en">Dried grass</span><small><span class="zh">遮蔽</span><span class="en">Cover</span></small></h3>
+          <p><span class="zh"><b>对应：</b>干草丛与低矮灌木。为它提供视觉遮蔽，减少紧张，也更能还原荒野的样子。</span><span class="en"><b>Stands for:</b> dry grass tufts and low scrub. It gives visual cover, reduces stress and restores the look of the wild.</span></p>
+          <p><span class="zh"><b>要点：</b>固定牢靠，不要挡住躲避入口。</span><span class="en"><b>Tip:</b> anchor it firmly and keep hide entrances clear.</span></p></div>
+        </li>
+        <li><span class="num-chip">4</span>
+          <div><h3><span class="zh">沙土混合底材</span><span class="en">Sand-soil mix</span><small><span class="zh">地面</span><span class="en">Ground</span></small></h3>
+          <p><span class="zh"><b>对应：</b>压实的沙土与砾石地面。它可以挖掘，也能稳稳承托岩石结构。</span><span class="en"><b>Stands for:</b> packed sand, soil and gravel. It can be dug into and holds rock structures firmly.</span></p>
+          <p><span class="zh"><b>要点：</b>铺设 3–5 cm 并压实。松散的纯沙有被误食的风险。</span><span class="en"><b>Tip:</b> lay it 3–5 cm deep and pack it down. Loose pure sand carries a risk of swallowing.</span></p></div>
+        </li>
+        <li><span class="num-chip">5</span>
+          <div><h3><span class="zh">椰壳躲避</span><span class="en">Coconut hide</span><small><span class="zh">湿躲</span><span class="en">Humid hide</span></small></h3>
+          <p><span class="zh"><b>对应：</b>洞穴深处更湿润的微环境。垫入微湿的椰土或水苔，帮助它蜕皮。</span><span class="en"><b>Stands for:</b> the more humid microclimate deep inside a burrow. Line it with lightly damp coconut fibre or sphagnum to support shedding.</span></p>
+          <p><span class="zh"><b>要点：</b>垫材拧到不滴水，发霉或变味时更换。</span><span class="en"><b>Tip:</b> wring the lining until it stops dripping; replace it if it smells or grows mould.</span></p></div>
+        </li>
+        <li><span class="num-chip">6</span>
+          <div><h3><span class="zh">岩石水盆</span><span class="en">Rock water dish</span><small><span class="zh">饮水</span><span class="en">Water</span></small></h3>
+          <p><span class="zh"><b>对应：</b>干旱地区偶发的降水与凝露。随时提供干净饮水。</span><span class="en"><b>Stands for:</b> the occasional rain and dew of an arid land. Clean water should always be available.</span></p>
+          <p><span class="zh"><b>要点：</b>选浅而重的款式，放在冷区，每天换水。</span><span class="en"><b>Tip:</b> use a shallow, heavy dish on the cool side; refresh the water daily.</span></p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 温湿度 ===== -->
+<section class="sec" id="climate">
+  <div class="wrap wrap-n">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="zh">03 · 温度与湿度</span><span class="en">03 · CLIMATE</span></p>
+      <h2><span class="zh">一条从热到冷的梯度</span><span class="en">One gradient, from warm to cool</span></h2>
+      <p class="sec-intro">
+        <span class="zh block">守宫是变温动物，靠在冷热之间移动来调节体温。要测的是守宫趴卧处的表面温度，而不只是空气温度。</span>
+        <span class="en block">Geckos are ectotherms: they regulate body temperature by moving between warm and cool. Measure the surface temperature where the gecko rests, not just the air.</span>
+      </p>
+    </div>
+
+    <div class="thermo" data-reveal>
+      <div class="thermo-bar thermo-pad">
+      <div class="thermo-track-wrap">
+      <div class="thermo-track" aria-hidden="true"></div>
+      <div class="mark start" style="--x:0%">
+        <div class="v"><span class="zh">30–32 °C</span><span class="en">30–32 °C</span></div>
+        <div class="n"><span class="zh">热区表面温度</span><span class="en">Warm surface</span></div>
+      </div>
+      <div class="mark down" style="--x:34%">
+        <div class="v"><span class="zh">28–30 °C</span><span class="en">28–30 °C</span></div>
+        <div class="n"><span class="zh">热区空气温度</span><span class="en">Warm-side air</span></div>
+      </div>
+      <div class="mark" style="--x:66%">
+        <div class="v"><span class="zh">22–26 °C</span><span class="en">22–26 °C</span></div>
+        <div class="n"><span class="zh">冷区温度</span><span class="en">Cool end</span></div>
+      </div>
+      <div class="mark down end" style="--x:100%">
+        <div class="v"><span class="zh">不低于 18 °C</span><span class="en">Not below 18 °C</span></div>
+        <div class="n"><span class="zh">夜间全缸</span><span class="en">Night, whole tank</span></div>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="hum" data-reveal>
+      <span><span class="zh">环境湿度</span><span class="en">Ambient humidity</span><b>30–40%</b></span>
+      <span><span class="zh">湿躲内湿度</span><span class="en">Humid hide</span><b>70–80%</b></span>
+      <span><span class="zh">底材厚度</span><span class="en">Substrate depth</span><b>3–5 cm</b></span>
+    </div>
+    <p class="src" data-reveal>
+      <span class="zh block">参数参考：英国皇家防止虐待动物协会（RSPCA）《豹纹守宫饲养指南》，以及 Reptimo 豹纹守宫饲养指南。具体请以温湿度计的实际读数为准。</span>
+      <span class="en block">Reference values: RSPCA Leopard Gecko Care Sheet and the Reptimo leopard gecko guide. Always confirm with your own thermometer and hygrometer readings.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ===== 04 缸体方案 ===== -->
+<section class="sec" id="tanks">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="zh">04 · 缸体方案</span><span class="en">04 · ENCLOSURE PLANS</span></p>
+      <h2><span class="zh">30 缸与 40 缸，怎么分区</span><span class="en">Two sizes, the same logic</span></h2>
+      <p class="sec-intro">
+        <span class="zh block">尺寸不同，分区逻辑相同：右侧三分之一是热区，左侧保持凉爽，中间是湿躲与开阔地面。下面的结构图按同一比例绘制。</span>
+        <span class="en block">Different sizes, the same layout: the right third is the warm zone, the left stays cool, and the middle holds the humid hide and open ground. The diagrams below share one scale.</span>
+      </p>
+    </div>
+
+    <div class="tank-tabs" role="tablist" data-reveal>
+      <button class="tank-tab on" type="button" role="tab" data-tank="t30" aria-selected="true">
+        <span class="zh">30 方缸</span><span class="en">30 cm cube</span>
+        <small>30 × 30 × 30 cm</small>
+      </button>
+      <button class="tank-tab" type="button" role="tab" data-tank="t40" aria-selected="false">
+        <span class="zh">40 长缸</span><span class="en">40 cm long</span>
+        <small>40 × 30 × 30 cm</small>
+      </button>
+    </div>
+
+    <div class="tank-panel" id="panel-t30">
+      <div class="tank-top">
+        <div class="tank-stage" data-tilt data-reveal="scale">
+          <img src="img/tank30.webp" alt="30 方缸造景三维示意图">
+          <span class="hint"><span class="zh">三维示意图 · 移动鼠标可转动</span><span class="en">3D view · move to tilt</span></span>
+        </div>
+        <div data-reveal="right">
+          <dl class="spec">
+            <div><dt><span class="zh">底面尺寸</span><span class="en">Floor size</span></dt><dd>30 × 30 cm</dd></div>
+            <div><dt><span class="zh">适合阶段</span><span class="en">Best for</span></dt><dd><span class="zh">幼体至亚成体</span><span class="en">Hatchling to juvenile</span></dd></div>
+            <div><dt><span class="zh">加热区</span><span class="en">Heated area</span></dt><dd><span class="zh">右侧约 1/3 缸底</span><span class="en">Right ~1/3 of floor</span></dd></div>
+            <div><dt><span class="zh">躲避数量</span><span class="en">Hides</span></dt><dd><span class="zh">3 个：热躲、冷躲、湿躲</span><span class="en">3: warm, cool, humid</span></dd></div>
+            <div><dt><span class="zh">造景思路</span><span class="en">Layout</span></dt><dd><span class="zh">紧凑，把空间留给躲避</span><span class="en">Compact; space goes to hides</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="views" data-reveal>
+        <figure><figcaption><span><span class="zh">俯视图</span><span class="en">Top view</span></span><b>30 × 30</b></figcaption><div data-view="top"></div></figure>
+        <figure><figcaption><span><span class="zh">正视图</span><span class="en">Front view</span></span><b>30 × 30</b></figcaption><div data-view="front"></div></figure>
+        <figure><figcaption><span><span class="zh">侧视图</span><span class="en">Side view</span></span><b>30 × 30</b></figcaption><div data-view="side"></div></figure>
+      </div>
+    </div>
+
+    <div class="tank-panel" id="panel-t40" hidden>
+      <div class="tank-top">
+        <div class="tank-stage" data-tilt data-reveal="scale">
+          <img src="img/tank40.webp" alt="40 长缸造景三维示意图">
+          <span class="hint"><span class="zh">三维示意图 · 移动鼠标可转动</span><span class="en">3D view · move to tilt</span></span>
+        </div>
+        <div data-reveal="right">
+          <dl class="spec">
+            <div><dt><span class="zh">底面尺寸</span><span class="en">Floor size</span></dt><dd>40 × 30 cm</dd></div>
+            <div><dt><span class="zh">适合阶段</span><span class="en">Best for</span></dt><dd><span class="zh">亚成体至成体初期</span><span class="en">Juvenile to young adult</span></dd></div>
+            <div><dt><span class="zh">加热区</span><span class="en">Heated area</span></dt><dd><span class="zh">右侧约 1/3 缸底</span><span class="en">Right ~1/3 of floor</span></dd></div>
+            <div><dt><span class="zh">躲避数量</span><span class="en">Hides</span></dt><dd><span class="zh">3 个：热躲、冷躲、湿躲</span><span class="en">3: warm, cool, humid</span></dd></div>
+            <div><dt><span class="zh">造景思路</span><span class="en">Layout</span></dt><dd><span class="zh">梯度更长，活动区更完整</span><span class="en">Longer gradient, fuller activity area</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="views" data-reveal>
+        <figure><figcaption><span><span class="zh">俯视图</span><span class="en">Top view</span></span><b>40 × 30</b></figcaption><div data-view="top"></div></figure>
+        <figure><figcaption><span><span class="zh">正视图</span><span class="en">Front view</span></span><b>40 × 30</b></figcaption><div data-view="front"></div></figure>
+        <figure><figcaption><span><span class="zh">侧视图</span><span class="en">Side view</span></span><b>30 × 30</b></figcaption><div data-view="side"></div></figure>
+      </div>
+    </div>
+
+    <p class="upgrade" data-reveal>
+      <span class="zh block"><b>换缸提示：</b>守宫更看重地面面积而不是高度。成体的饲养底面建议在 60 × 40 cm 以上，30 缸和 40 缸更适合幼体与亚成体阶段，长大后请及时升级。</span>
+      <span class="en block"><b>Upgrade note:</b> floor space matters more than height. An adult should have at least a 60 × 40 cm floor; the 30 cm and 40 cm sizes suit hatchlings and juveniles, so plan to upgrade as your gecko grows.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ===== 05 教程 ===== -->
+<section class="sec" id="build">
+  <div class="wrap wrap-n">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="zh">05 · 搭建教程</span><span class="en">05 · BUILD GUIDE</span></p>
+      <h2><span class="zh">开箱后，按这个顺序搭</span><span class="en">Unbox it, then build in this order</span></h2>
+      <p class="sec-intro">
+        <span class="zh block">动手约 30 分钟。搭好后先让空缸运行 24–48 小时，确认温度稳定，再让守宫入住。</span>
+        <span class="en block">About 30 minutes of hands-on work. Then let the finished tank run empty for 24–48 hours and confirm the temperatures are stable before the gecko moves in.</span>
+      </p>
+    </div>
+
+    <ol class="steps">
+      <li data-reveal><span class="n">1<small><span class="zh">步</span><span class="en">STEP</span></small></span>
+        <div><h3><span class="zh">清点与清洁</span><span class="en">Unpack and clean</span><span><span class="zh">约 5 分钟</span><span class="en">~5 min</span></span></h3>
+        <p><span class="zh">对照材料清单逐件清点。缸体和岩石用清水冲洗，不使用洗涤剂或消毒液，冲洗后彻底晾干。</span><span class="en">Check every item against the kit list. Rinse the tank and rocks with clean water only — no detergent or disinfectant — and let them dry completely.</span></p></div>
+      </li>
+      <li data-reveal><span class="n">2<small><span class="zh">步</span><span class="en">STEP</span></small></span>
+        <div><h3><span class="zh">铺底材并压实</span><span class="en">Lay and pack the substrate</span><span><span class="zh">约 5 分钟</span><span class="en">~5 min</span></span></h3>
+        <p><span class="zh">将沙土混合底材均匀铺在缸底，厚 3–5 cm，用手或工具压实，让表面能承住岩石。</span><span class="en">Spread the sand-soil mix evenly, 3 to 5 cm deep, and pack it down so the surface can carry the rocks.</span></p></div>
+      </li>
+      <li data-reveal><span class="n">3<small><span class="zh">步</span><span class="en">STEP</span></small></span>
+        <div><h3><span class="zh">安装加热垫与温控器</span><span class="en">Fit the heat mat and thermostat</span><span><span class="zh">约 5 分钟</span><span class="en">~5 min</span></span></h3>
+        <p><span class="zh">加热垫贴在缸底外侧的一端，覆盖约三分之一的缸底。温控探头固定在加热区正上方的底材表面，再接通电源。</span><span class="en">Stick the heat mat to the outside of the tank floor at one end, covering about one third of the base. Fix the thermostat probe on the substrate directly above the mat, then plug it in.</span></p>
+        <p class="key"><b><span class="zh">关键</span><span class="en">Key</span></b><span class="zh">探头必须贴在底材表面，而不是贴在缸壁上，否则测到的不是守宫实际趴卧的温度。</span><span class="en">The probe must sit on the substrate surface, not on the glass wall — otherwise it is not measuring where the gecko actually rests.</span></p></div>
+      </li>
+      <li data-reveal><span class="n">4<small><span class="zh">步</span><span class="en">STEP</span></small></span>
+        <div><h3><span class="zh">搭热躲</span><span class="en">Build the warm hide</span><span><span class="zh">约 10 分钟</span><span class="en">~10 min</span></span></h3>
+        <p><span class="zh">把板岩堆叠在加热区上方，大块在下、小块在上，留出一个贴地的入口，开口朝向冷区。</span><span class="en">Stack the slate above the heated area, large pieces first and smaller ones on top, leaving a floor-level entrance that faces the cool side.</span></p>
+        <p class="key"><b><span class="zh">关键</span><span class="en">Key</span></b><span class="zh">用手从侧面推一推，结构不能晃动。不要使用有香味的胶水；如需固定，请用爬宠专用的无味硅酮胶，并晾足 48 小时后再入缸。</span><span class="en">Push the stack from the side: it must not move. Never use scented glue. If you need to fix pieces, use unscented reptile-safe silicone and let it cure for at least 48 hours before the gecko goes in.</span></p></div>
+      </li>
+      <li data-reveal><span class="n">5<small><span class="zh">步</span><span class="en">STEP</span></small></span>
+        <div><h3><span class="zh">放冷躲、湿躲、水盆和干草</span><span class="en">Add the cool hide, humid hide, dish and grass</span><span><span class="zh">约 5 分钟</span><span class="en">~5 min</span></span></h3>
+        <p><span class="zh">软木树皮放在未加热的一端作为冷躲。椰壳躲避放在热区与冷区之间，内垫微湿的椰土或水苔。水盆放在冷区，干草布置在冷躲周围。</span><span class="en">Place the cork bark on the unheated end as the cool hide. Put the coconut hide between the warm and cool zones and line it with lightly damp coconut fibre or sphagnum. Set the water dish on the cool side and arrange the dried grass around the cool hide.</span></p></div>
+      </li>
+      <li data-reveal><span class="n">6<small><span class="zh">步</span><span class="en">STEP</span></small></span>
+        <div><h3><span class="zh">空缸调试温度</span><span class="en">Run it empty and check temperatures</span><span><span class="zh">24–48 小时</span><span class="en">24–48 h</span></span></h3>
+        <p><span class="zh">在放守宫之前，让缸子先运行一天到两天。用红外测温枪测热区表面，目标 30–32 °C；冷区目标 22–26 °C。达不到时，小幅调整温控器的设定值。</span><span class="en">Before the gecko arrives, run the tank for one to two days. Measure the warm surface with an infrared thermometer, aiming for 30–32 °C, and the cool end for 22–26 °C. If readings are off, adjust the thermostat in small steps.</span></p></div>
+      </li>
+      <li data-reveal><span class="n">7<small><span class="zh">步</span><span class="en">STEP</span></small></span>
+        <div><h3><span class="zh">入缸与适应</span><span class="en">Move in and settle</span><span><span class="zh">前 3–7 天</span><span class="en">First 3–7 days</span></span></h3>
+        <p><span class="zh">把守宫放入冷躲或湿躲附近，前几天尽量少打扰、少上手，观察它的进食和蜕皮情况。</span><span class="en">Place the gecko near the cool or humid hide. For the first few days keep handling to a minimum and watch its appetite and shedding.</span></p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 06 误区 ===== -->
+<section class="sec">
+  <div class="wrap wrap-n">
+    <div class="sec-head" data-reveal>
+      <p class="kicker"><span class="zh">06 · 常见误区</span><span class="en">06 · COMMON MISTAKES</span></p>
+      <h2><span class="zh">这四件事，请避开</span><span class="en">Four things to avoid</span></h2>
+    </div>
+    <div class="myths">
+      <article class="myth" data-reveal style="--d:0"><h3><span><span class="zh">误区</span><span class="en">MYTH</span></span><span class="zh">用松散的纯沙做底材</span><span class="en">Loose pure sand as substrate</span></h3>
+        <p><span class="zh">守宫捕食时可能连沙一起吞下。请改用<b>压实混合底材</b>，或在幼体阶段使用板岩与厨房纸。</span><span class="en">Geckos can swallow sand along with their prey. Use the <b>packed sand-soil mix</b>, or slate and paper towel for young geckos.</span></p></article>
+      <article class="myth" data-reveal style="--d:1"><h3><span><span class="zh">误区</span><span class="en">MYTH</span></span><span class="zh">使用加热石</span><span class="en">Heat rocks</span></h3>
+        <p><span class="zh">加热石会出现局部过热点，容易烫伤守宫腹部。请使用<b>加热垫或加热灯</b>。</span><span class="en">Heat rocks develop hot spots and can burn the gecko's belly. Use a <b>heat mat or heat lamp</b> instead.</span></p></article>
+      <article class="myth" data-reveal style="--d:2"><h3><span><span class="zh">误区</span><span class="en">MYTH</span></span><span class="zh">热源不接温控器</span><span class="en">No thermostat on the heat source</span></h3>
+        <p><span class="zh">未受控的加热垫表面温度可能远超适宜范围。温控器不是选配，<b>必须安装</b>。</span><span class="en">An unregulated heat mat can get far hotter than a gecko can tolerate. A thermostat is not optional — <b>always use one</b>.</span></p></article>
+      <article class="myth" data-reveal style="--d:3"><h3><span><span class="zh">误区</span><span class="en">MYTH</span></span><span class="zh">不提供湿躲</span><span class="en">No humid hide</span></h3>
+        <p><span class="zh">环境长期偏干时，蜕皮容易不完整，趾尖和眼周可能残留死皮。请保留<b>湿躲</b>并保持垫材微湿。</span><span class="en">In a tank that is always dry, sheds can stick — often around the toes and eyes. Keep the <b>humid hide</b> and its lining lightly damp.</span></p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top" aria-label="爬搭啪嗒">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#F7C21B"/>
+          <circle cx="11" cy="11" r="3" fill="#060605"/>
+          <circle cx="21" cy="10" r="3" fill="#060605"/>
+          <path d="M16 15c-4 0-7 2.6-7 6.2 0 1.6.9 2.8 2.4 2.8 1.3 0 2.4-.6 4.6-.6s3.3.6 4.6.6c1.5 0 2.4-1.2 2.4-2.8C23 17.6 20 15 16 15z" fill="#060605"/>
+        </svg>
+        <span class="brand-name"><span class="zh">爬搭啪嗒</span><span class="en">PADA</span><small>PADA</small></span>
+      </a>
+      <p class="slogan"><span class="zh"><b>你的爬宠造景搭子</b> · 原生造景，开箱即搭</span><span class="en"><b>Your scaping buddy</b> · native-style kits, ready to build</span></p>
+    </div>
+    <small>
+      <span class="zh block">物种造景档案 01 · 豹纹守宫 Eublepharis macularius。本页的三维图与三视图为结构示意图，用于讲解分区和搭建顺序，实际产品外观以商品页面为准。温湿度参数为通用饲养参考，请结合当地气候与温湿度计读数调整。</span>
+      <span class="en block">Species Scaping File 01 · Leopard gecko (Eublepharis macularius). The 3D render and orthographic views are structural diagrams that explain zoning and build order; the actual product may look different. Climate figures are general care references — adjust them to your local conditions and your own instrument readings.</span>
+    </small>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 语言切换 ── */
+  var body = document.body;
+  var buttons = document.querySelectorAll('.lang-sw button');
+  function setLang(lang) {
+    body.classList.toggle('lang-zh', lang === 'zh');
+    body.classList.toggle('lang-en', lang === 'en');
+    root.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute('data-lang') === lang;
+      buttons[i].classList.toggle('on', on);
+      buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    try { localStorage.setItem('pada-lang', lang); } catch (e) {}
+    if (typeof renderViews === 'function') renderViews(lang);
+  }
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () { setLang(this.getAttribute('data-lang')); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('pada-lang'); } catch (e) {}
+  if (saved === 'en') setLang('en');
+
+  /* ── 首次滚动到位时入场，只播放一次 ── */
+  var items = document.querySelectorAll('[data-reveal]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    for (var j = 0; j < items.length; j++) items[j].classList.add('in');
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      for (var k = 0; k < entries.length; k++) {
+        if (entries[k].isIntersecting) {
+          entries[k].target.classList.add('in');
+          io.unobserve(entries[k].target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    for (var m = 0; m < items.length; m++) io.observe(items[m]);
+  }
+
+  /* ── 轻微视差：只跟随滚动，不重复播放 ── */
+  var gecko = document.getElementById('geckoImg');
+  var hab = document.querySelector('.habitat img');
+  if (!reduce && gecko) {
+    var ticking = false;
+    var update = function () {
+      var y = window.pageYOffset;
+      gecko.style.translate = '0 ' + (y * 0.12) + 'px';
+      if (hab) {
+        var r = hab.parentElement.getBoundingClientRect();
+        var off = Math.max(-40, Math.min(40, (r.top + r.height / 2 - window.innerHeight / 2) * 0.08));
+        hab.style.transform = 'translateY(' + off + 'px)';
+      }
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+  }
+
+  /* ── 缸体：三视图（同一比例，单位 cm × 10）── */
+  var S = 10, F = 13, PAD = 8, A = '#F7C21B', C = '#F3EBD9';
+  var TANKS = { t30: { W: 30, D: 30, H: 30 }, t40: { W: 40, D: 30, H: 30 } };
+
+  function txt(x, y, s, anchor) {
+    return '<text x="' + x + '" y="' + y + '" font-size="' + F + '" text-anchor="' + (anchor || 'middle') +
+      '" fill="' + C + '" stroke="#060605" stroke-width="3" paint-order="stroke">' + s + '</text>';
+  }
+  function cave() {
+    return '<g stroke="#A39C8E" stroke-width="0.18" stroke-linejoin="round">' +
+      '<polygon points="-5,3 -3,-4 1,-3 5,2 2,5 -3,5" fill="#3B3B3A"/>' +
+      '<polygon points="-2,-1 1,-5 5,-4 6,1 2,3" fill="#4C4C4A"/>' +
+      '<polygon points="-1,-2 1,-6 4,-5 3,-2" fill="#5C5C58"/></g>' +
+      '<ellipse cx="0.6" cy="3.7" rx="2.2" ry="1.2" fill="#0A0A08"/>';
+  }
+  function cork() {
+    return '<rect x="0" y="0" width="9" height="5" rx="1.2" fill="#5A3D22" stroke="#A8834C" stroke-width="0.18"/>' +
+      '<rect x="1.3" y="1.4" width="6.4" height="2.2" rx="1.1" fill="#2A1B0E"/>';
+  }
+  function grass(x, y) {
+    var s = '<g transform="translate(' + x + ',' + y + ')" stroke="#E3C27A" stroke-width="0.14" stroke-linecap="round" opacity="0.85">';
+    var blades = [[-2.4, 0, -3.4, -3], [-1.4, 0, -1.6, -3.8], [-0.4, 0, 0.2, -3.2], [0.6, 0, 1.4, -3.9], [1.6, 0, 3, -3], [2.6, 0, 3.8, -2.4]];
+    for (var i = 0; i < blades.length; i++) s += '<line x1="' + blades[i][0] + '" y1="' + blades[i][1] + '" x2="' + blades[i][2] + '" y2="' + blades[i][3] + '"/>';
+    return s + '</g>';
+  }
+  function svg(body, w, h, extraH) {
+    return '<svg viewBox="0 0 ' + (w * S + PAD * 2) + ' ' + (h * S + PAD * 2 + (extraH || 0)) + '" role="img" xmlns="http://www.w3.org/2000/svg">' +
+      '<g transform="translate(' + PAD + ',' + PAD + ') scale(' + S + ')">' + body + '</g>' +
+      '<g transform="translate(' + PAD + ',' + PAD + ')">' + svg.labels + '</g></svg>';
+  }
+  function topView(t, L) {
+    var W = t.W, D = t.D, g = '';
+    g += '<rect x="0" y="0" width="' + W + '" height="' + D + '" rx="0.6" fill="#6F5530" stroke="#3F3220" stroke-width="0.2"/>';
+    g += '<rect x="' + (W * 2 / 3) + '" y="0" width="' + (W / 3) + '" height="' + D + '" fill="' + A + '" opacity="0.16"/>';
+    g += '<rect x="' + (W * 2 / 3 + 0.3) + '" y="0.3" width="' + (W / 3 - 0.6) + '" height="' + (D - 0.6) + '" fill="none" stroke="' + A + '" stroke-width="0.14" stroke-dasharray="0.7 0.5" opacity="0.75"/>';
+    g += '<g transform="translate(' + (W * 0.04) + ',' + (D * 0.2) + ')">' + cork() + '</g>';
+    g += '<g transform="translate(' + (W * 0.27) + ',' + (D * 0.17) + ')">' + grass(0, 0) + '</g>';
+    g += '<g transform="translate(' + (W * 0.46) + ',' + (D * 0.32) + ')"><circle r="3.2" fill="#4A3220" stroke="#A8834C" stroke-width="0.18"/><circle r="2.1" fill="#2A1B0E"/></g>';
+    g += '<g transform="translate(' + (W - W / 6 - 1) + ',' + (D * 0.44) + ')">' + cave() + '</g>';
+    g += '<g transform="translate(' + (W * 0.16) + ',' + (D * 0.74) + ')"><circle r="3" fill="#57574F" stroke="#A39C8E" stroke-width="0.18"/><circle r="2.1" fill="#22343A"/></g>';
+    svg.labels =
+      txt((W * 0.04 + 4.5) * S, (D * 0.2 + 7.6) * S, L.cool) +
+      txt(W * 0.46 * S, (D * 0.32 + 5.8) * S, L.humid) +
+      txt((W - W / 6 - 1) * S, (D * 0.44 + 7.6) * S, L.warm) +
+      txt(W * 0.16 * S, (D * 0.74 + 5.6) * S, L.dish) +
+      txt((W - W / 6) * S, (D - 2.2) * S, L.matZone);
+    return svg(g, W, D);
+  }
+  function frontView(t, isSide, L) {
+    var W = isSide ? t.D : t.W, H = t.H, g = '', sub = 4;
+    g += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="0.6" fill="#11110F" stroke="#3A3833" stroke-width="0.2"/>';
+    g += '<rect x="0" y="' + (H - sub) + '" width="' + W + '" height="' + sub + '" fill="#6F5530"/>';
+    g += '<line x1="0" y1="' + (H - sub) + '" x2="' + W + '" y2="' + (H - sub) + '" stroke="#3F3220" stroke-width="0.2"/>';
+    var base = H - sub;
+    g += '<g transform="translate(' + (W * 0.04) + ',' + (base - 5) + ')">' + cork() + '</g>';
+    g += '<g transform="translate(' + (W * 0.27) + ',' + base + ')">' + grass(0, 0) + '</g>';
+    g += '<path d="M' + (W * 0.46 - 3.2) + ',' + base + ' a3.2 3.2 0 0 1 6.4 0 z" fill="#4A3220" stroke="#A8834C" stroke-width="0.18"/>';
+    g += '<g transform="translate(' + (W - W / 6 - 1) + ',' + (base - 5.2) + ')">' + cave() + '</g>';
+    g += '<rect x="' + (W * 0.16 - 3) + '" y="' + (base - 1) + '" width="6" height="1" rx="0.5" fill="#57574F" stroke="#A39C8E" stroke-width="0.14"/>';
+    var matX = isSide ? 0 : W * 2 / 3, matW = isSide ? W : W / 3;
+    var mat = '<rect x="' + matX + '" y="' + (H + 0.8) + '" width="' + matW + '" height="1" rx="0.3" fill="' + A + '"/>';
+    svg.labels =
+      txt(1 * S, 3 * S, L.height + ' ' + H + ' cm', 'start') +
+      txt(W * S / 2, 3 * S, (isSide ? L.depth : L.width) + ' ' + W + ' cm') +
+      txt((matX + matW / 2) * S, (H + 0.8 + 1 + 2.4) * S, L.mat);
+    return svg(g + mat, W, H, 44);
+  }
+  var LABELS = {
+    zh: { warm: '热躲', cool: '冷躲', humid: '湿躲', dish: '水盆', matZone: '加热垫区', mat: '加热垫', height: '高', width: '宽', depth: '深' },
+    en: { warm: 'Warm hide', cool: 'Cool hide', humid: 'Humid hide', dish: 'Water dish', matZone: 'Heat mat zone', mat: 'Heat mat', height: 'Height', width: 'Width', depth: 'Depth' }
+  };
+  function renderViews(lang) {
+    var L = LABELS[lang] || LABELS.zh;
+    for (var key in TANKS) {
+      var panel = document.getElementById('panel-' + key);
+      if (!panel) continue;
+      panel.querySelector('[data-view="top"]').innerHTML = topView(TANKS[key], L);
+      panel.querySelector('[data-view="front"]').innerHTML = frontView(TANKS[key], false, L);
+      panel.querySelector('[data-view="side"]').innerHTML = frontView(TANKS[key], true, L);
+    }
+  }
+  renderViews('zh');
+
+  /* ── 缸体切换 ── */
+  var tabs = document.querySelectorAll('.tank-tab');
+  for (var n = 0; n < tabs.length; n++) {
+    tabs[n].addEventListener('click', function () {
+      var id = this.getAttribute('data-tank');
+      for (var p = 0; p < tabs.length; p++) {
+        var on = tabs[p] === this;
+        tabs[p].classList.toggle('on', on);
+        tabs[p].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      document.getElementById('panel-t30').hidden = id !== 't30';
+      document.getElementById('panel-t40').hidden = id !== 't40';
+    });
+  }
+
+  /* ── 缸体三维图：指针移动时轻微转动 ── */
+  var stages = document.querySelectorAll('[data-tilt]');
+  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    for (var q = 0; q < stages.length; q++) {
+      stages[q].addEventListener('pointermove', function (e) {
+        var r = this.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        this.style.setProperty('--ry', (px * 10).toFixed(2) + 'deg');
+        this.style.setProperty('--rx', (-py * 8).toFixed(2) + 'deg');
+      });
+      stages[q].addEventListener('pointerleave', function () {
+        this.style.setProperty('--ry', '0deg');
+        this.style.setProperty('--rx', '0deg');
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
