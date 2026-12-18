@@ -790,11 +790,11 @@
   }
 
   /* ── 缸体：三视图（同一比例，单位 cm × 10）── */
-  var S = 10, F = 13, PAD = 8, A = '#F7C21B', C = '#F3EBD9';
+  var S = 10, F = 15, PAD = 8, A = '#F7C21B', C = '#F3EBD9';
   var TANKS = { t30: { W: 30, D: 30, H: 30 }, t40: { W: 40, D: 30, H: 30 } };
 
   function txt(x, y, s, anchor) {
-    return '<text x="' + x + '" y="' + y + '" font-size="' + F + '" text-anchor="' + (anchor || 'middle') +
+    return '<text x="' + x + '" y="' + y + '" font-size="' + svg.fs.toFixed(1) + '" text-anchor="' + (anchor || 'middle') +
       '" fill="' + C + '" stroke="#060605" stroke-width="3" paint-order="stroke">' + s + '</text>';
   }
   function cave() {
@@ -814,6 +814,8 @@
     for (var i = 0; i < blades.length; i++) s += '<line x1="' + blades[i][0] + '" y1="' + blades[i][1] + '" x2="' + blades[i][2] + '" y2="' + blades[i][3] + '"/>';
     return s + '</g>';
   }
+  // 图纸等宽显示：画布越宽，文字需要按比例放大，才能和 30 缸图纸显示同样大小
+  function setFs(w) { svg.fs = F * Math.max(1, (w * S + PAD * 2) / (30 * S + PAD * 2)); }
   function svg(body, w, h, extraH) {
     return '<svg viewBox="0 0 ' + (w * S + PAD * 2) + ' ' + (h * S + PAD * 2 + (extraH || 0)) + '" role="img" xmlns="http://www.w3.org/2000/svg">' +
       '<g transform="translate(' + PAD + ',' + PAD + ') scale(' + S + ')">' + body + '</g>' +
@@ -829,11 +831,12 @@
     g += '<g transform="translate(' + (W * 0.46) + ',' + (D * 0.32) + ')"><circle r="3.2" fill="#4A3220" stroke="#A8834C" stroke-width="0.18"/><circle r="2.1" fill="#2A1B0E"/></g>';
     g += '<g transform="translate(' + (W - W / 6 - 1) + ',' + (D * 0.44) + ')">' + cave() + '</g>';
     g += '<g transform="translate(' + (W * 0.16) + ',' + (D * 0.74) + ')"><circle r="3" fill="#57574F" stroke="#A39C8E" stroke-width="0.18"/><circle r="2.1" fill="#22343A"/></g>';
+    setFs(W);
     svg.labels =
-      txt((W * 0.04 + 4.5) * S, (D * 0.2 + 7.6) * S, L.cool) +
-      txt(W * 0.46 * S, (D * 0.32 + 5.8) * S, L.humid) +
-      txt((W - W / 6 - 1) * S, (D * 0.44 + 7.6) * S, L.warm) +
-      txt(W * 0.16 * S, (D * 0.74 + 5.6) * S, L.dish) +
+      txt((W * 0.04 + 4.5) * S, (D * 0.2 + 8.2) * S, L.cool) +
+      txt(W * 0.46 * S, (D * 0.32 + 6.2) * S, L.humid) +
+      txt((W - W / 6 - 1) * S, (D * 0.44 + 8.2) * S, L.warm) +
+      txt(W * 0.16 * S, (D * 0.74 + 6) * S, L.dish) +
       txt((W - W / 6) * S, (D - 2.2) * S, L.matZone);
     return svg(g, W, D);
   }
@@ -850,9 +853,10 @@
     g += '<rect x="' + (W * 0.16 - 3) + '" y="' + (base - 1) + '" width="6" height="1" rx="0.5" fill="#57574F" stroke="#A39C8E" stroke-width="0.14"/>';
     var matX = isSide ? 0 : W * 2 / 3, matW = isSide ? W : W / 3;
     var mat = '<rect x="' + matX + '" y="' + (H + 0.8) + '" width="' + matW + '" height="1" rx="0.3" fill="' + A + '"/>';
+    setFs(W);
     svg.labels =
       txt(1 * S, 3 * S, L.height + ' ' + H + ' cm', 'start') +
-      txt(W * S / 2, 3 * S, (isSide ? L.depth : L.width) + ' ' + W + ' cm') +
+      txt(W * S, 3 * S, (isSide ? L.depth : L.width) + ' ' + W + ' cm', 'end') +
       txt((matX + matW / 2) * S, (H + 0.8 + 1 + 2.4) * S, L.mat);
     return svg(g + mat, W, H, 44);
   }
